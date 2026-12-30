@@ -1,0 +1,82 @@
+<%@ page import="com.mealzy.util.HtmlUtil,com.mealzy.dao.CartDAO,com.mealzy.dao.NotificationDAO" %>
+<%
+    // Shared page top. The page must declare:  String pageTitle = "...";
+    String ctx = request.getContextPath();
+    Integer hdrRole = (Integer) session.getAttribute("roleId");
+    Integer hdrUid = (Integer) session.getAttribute("userId");
+    String hdrName = (String) session.getAttribute("userName");
+    int hdrCart = 0;
+    int hdrNotif = 0;
+
+    if (hdrUid != null) {
+        hdrNotif = new NotificationDAO().countUnread(hdrUid);
+        if (Integer.valueOf(1).equals(hdrRole)) {
+            hdrCart = new CartDAO().countItems(hdrUid);
+        }
+    }
+
+    int hdrR = hdrRole == null ? 0 : hdrRole;
+    String flashMsg = (String) request.getAttribute("flash");
+    String flashType = (String) request.getAttribute("flashType");
+%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mealzy | <%= HtmlUtil.escape(pageTitle) %></title>
+<link href="<%= ctx %>/css/mealzy.css" rel="stylesheet">
+<link rel="stylesheet" href="<%=request.getContextPath()%>/assets/mealzy.css?v=13">
+<script defer src="<%=request.getContextPath()%>/assets/app.js?v=12" data-demo="<%=com.mealzy.DBConnection.isolatedDemo()%>" data-token="<%=com.mealzy.util.Csrf.token(session)%>"></script>
+<% if(hdrR==1){ %><script defer src="<%=ctx%>/assets/cart.js?v=6"></script><% } %>
+</head>
+<body>
+
+<header class="top">
+    <a class="logo" href="<%= ctx %>/index.jsp">Mealzy</a>
+
+    <nav class="main">
+        <a href="<%= ctx %>/index.jsp">Home</a>
+
+        <% if (hdrR == 0) { %>
+            <a href="<%= ctx %>/login.jsp">Login</a>
+            <a href="<%= ctx %>/register.jsp">Sign Up</a>
+        <% } else if (hdrR == 1) { %>
+            <a href="<%=ctx%>/home#categories">Categories</a><a href="<%=ctx%>/home#restaurants">Restaurants</a><a href="#about">About</a><a href="<%= ctx %>/customer/orders">My Orders</a>
+            <a href="<%= ctx %>/customer/cart">Cart<% if (hdrCart > 0) { %><span class="pill"><%= hdrCart %></span><% } %></a>
+            <a href="<%= ctx %>/customer/addresses">Addresses</a>
+            <a href="<%= ctx %>/customer/profile">Profile</a>
+        <% } else if (hdrR == 2) { %>
+            <a href="<%= ctx %>/owner/dashboard">Dashboard</a>
+            <a href="<%= ctx %>/owner/orders">Orders</a>
+            <a href="<%= ctx %>/manage-menu">Menu</a>
+            <a href="<%= ctx %>/owner/restaurant">My Restaurant</a>
+            <a href="<%= ctx %>/owner/reports">Reports</a>
+        <% } else if (hdrR == 3) { %>
+            <a href="<%= ctx %>/delivery/dashboard">Dashboard</a>
+            <a href="<%= ctx %>/delivery/history">History</a>
+        <% } else if (hdrR == 4) { %>
+            <a href="<%= ctx %>/admin/dashboard">Dashboard</a>
+            <a href="<%= ctx %>/admin/restaurants">Restaurants</a>
+            <a href="<%=ctx%>/admin/foods">Food items</a>
+            <a href="<%= ctx %>/admin/users">Users</a>
+            <a href="<%= ctx %>/admin/orders">Orders</a>
+            <a href="<%= ctx %>/admin/categories">Categories</a>
+            <a href="<%= ctx %>/admin/coupons">Coupons</a>
+            <a href="<%= ctx %>/admin/refunds">Refunds</a>
+        <% } %>
+
+        <% if (hdrR != 0) { %>
+            <a href="<%= ctx %>/notifications" class="notice-link" title="Notifications"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Notifications"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7M9 20q3 3 6 0"/></svg><% if (hdrNotif > 0) { %><span class="pill"><%= hdrNotif %></span><% } %></a>
+            <span class="muted"><%= HtmlUtil.escape(hdrName) %></span>
+            <a href="<%= ctx %>/logout">Logout</a>
+        <% } %>
+    </nav>
+</header>
+
+<% if (flashMsg != null) { %>
+    <div class="flash <%= "ok".equals(flashType) ? "ok" : "err" %>"><%= HtmlUtil.escape(flashMsg) %></div>
+<% } %>
+
+<main class="wrap">

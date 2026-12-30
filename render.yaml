@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: mealzy
+    runtime: docker
+    plan: free
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: MEALZY_DB_URL
+        sync: false
+      - key: MEALZY_DB_USER
+        sync: false
+      - key: MEALZY_DB_PASSWORD
+        sync: false

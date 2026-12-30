@@ -1,0 +1,18 @@
+body.auth.account{display:flex;align-items:flex-start;justify-content:center;height:auto;min-height:100svh;padding:clamp(14px,3vh,40px) 14px;overflow:auto}
+.account .container{margin:auto;width:min(100%,448px);max-width:none;padding:clamp(20px,4vw,34px);border-radius:24px;text-align:left;background:#fff}
+.account .logo{font-size:29px;line-height:1.2;margin:0 0 18px}
+.account h2{text-align:left;margin:0 0 14px;line-height:1.15;font-size:28px;letter-spacing:-1px}
+.account .intro{margin:-6px 0 20px;color:#665e57;font-size:15px}
+.account .form-group{margin:0 0 14px}
+.account label{display:block;margin:0 0 6px;font-size:14px;font-weight:600}
+.account input:not([type=hidden]){padding:12px 14px;font-size:16px;border-radius:12px}
+.account button[type=submit]{margin:4px 0 0;padding:13px;border-radius:12px;width:100%;font-size:16px}
+.account .join,.account .login-link{text-align:center;font-size:14px;margin:18px 0 0;color:#595149}
+.account :is(.join,.login-link,.partners) a{color:#ab370e;font-weight:650;text-decoration:none}
+.account a:hover{text-decoration:underline}
+.account .partners{margin:22px 0 0;border-top:1px solid #eee1da;padding:16px 0 0}
+.account .partners h3{margin:0 0 7px;color:#75675e;font-size:12px;text-transform:uppercase;letter-spacing:1.25px}
+.account .partners div{display:grid;align-items:center;grid-template-columns:1fr auto auto;gap:12px;font-size:14px;padding:7px 0}
+.account .partners b{font-weight:600}
+.account .partners a:last-child{background:#fff1e8;border-radius:9px;padding:6px 10px}
+@media(max-width:385px){.account .partners div{gap:7px;font-size:13px}.account .partners a:last-child{padding:6px}}

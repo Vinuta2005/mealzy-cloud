@@ -1,0 +1,11 @@
+<label for="photo">Food photo</label>
+<div class="photo-picker">
+    <input id="photo" type="file" name="photo" accept="image/jpeg,image/png" aria-describedby="photoHint">
+    <p id="photoHint">JPEG or PNG up to 5 MB and 24 megapixels. A selected photo replaces the URL when you save.</p>
+    <img id="photoPreview" hidden alt="Selected food photo">
+    <p id="photoStatus" role="status"></p>
+    <button type="button" hidden id="clearPhoto">Cancel selection</button>
+</div>
+<label for="imageUrl">Or use a food image URL</label>
+<input type="text" id="imageUrl" name="imageUrl" maxlength="255" placeholder="https://… (optional)"
+       value="<%= editItem == null ? "" : HtmlUtil.escape(editItem.getImageUrl()) %>">

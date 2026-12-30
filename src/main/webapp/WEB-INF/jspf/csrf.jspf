@@ -1,0 +1,19 @@
+<%@ page import="com.mealzy.util.Csrf" %>
+<script>
+// Adds the security token to every POST form on this page
+(function () {
+    var token = "<%= Csrf.token(session) %>";
+    var forms = document.querySelectorAll('form');
+    for (var i = 0; i < forms.length; i++) {
+        var f = forms[i];
+        if ((f.getAttribute('method') || 'get').toLowerCase() === 'post'
+                && !f.querySelector('input[name=csrfToken]')) {
+            var input = document.createElement('input');
+            input.type = 'hidden';
+            input.name = 'csrfToken';
+            input.value = token;
+            f.appendChild(input);
+        }
+    }
+})();
+</script>
